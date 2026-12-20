@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cookie&amp;History Destroyer</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path d="M12 2.4c.62 4.42 2.98 6.78 7.4 7.4-4.42.62-6.78 2.98-7.4 7.4-.62-4.42-2.98-6.78-7.4-7.4 4.42-.62 6.78-2.98 7.4-7.4Z" fill="currentColor" />
+        <path d="M18.6 15.2c.3 2.13 1.47 3.3 3.6 3.6-2.13.3-3.3 1.47-3.6 3.6-.3-2.13-1.47-3.3-3.6-3.6 2.13-.3 3.3-1.47 3.6-3.6Z" fill="currentColor" opacity=".65" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3.1 5.4 5.8v5.4c0 4.3 2.8 8.1 6.6 9.9 3.8-1.8 6.6-5.6 6.6-9.9V5.8L12 3.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+        <path d="m9 11.8 2.1 2.1 4-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-cookie" viewBox="0 0 24 24">
+        <path d="M20.6 12.9A8.6 8.6 0 1 1 11.1 3.4a3.45 3.45 0 0 0 4.3 4.3 3.45 3.45 0 0 0 5.2 5.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+        <circle cx="9.2" cy="10" r="1.05" fill="currentColor" />
+        <circle cx="8.7" cy="15" r="1.05" fill="currentColor" />
+        <circle cx="13.6" cy="16" r="1.05" fill="currentColor" />
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16M9.5 7V5.3c0-.75.6-1.3 1.3-1.3h2.4c.7 0 1.3.55 1.3 1.3V7m-8 0 .8 11.2c.07 1 .92 1.8 1.95 1.8h5.5c1.03 0 1.88-.8 1.95-1.8L18 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none" />
+      </symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24">
+        <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" fill="none" />
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" fill="none" />
+        <path d="M3.5 12h17M12 3.5c2.3 2.3 3.4 5.3 3.4 8.5s-1.1 6.2-3.4 8.5c-2.3-2.3-3.4-5.3-3.4-8.5s1.1-6.2 3.4-8.5Z" stroke="currentColor" stroke-width="1.6" fill="none" />
+      </symbol>
+    </svg>
+
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon"><use href="#i-sparkle" /></svg>
+          </span>
+          <div class="brand-text">
+            <h1>Cookie&amp;History Destroyer</h1>
+            <p data-i18n="tagline">Historial y cookies bajo control</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="language-toggle" class="lang-btn" type="button" aria-label="Cambiar a inglés">ES</button>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema">
+            <svg class="icon icon-moon"><use href="#i-moon" /></svg>
+            <svg class="icon icon-sun"><use href="#i-sun" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="site-card" id="site-card">
+        <div class="site-head">
+          <div class="favicon-wrap">
+            <img id="site-favicon" alt="" hidden />
+            <span id="site-fallback" aria-hidden="true">
+              <svg class="icon"><use href="#i-globe" /></svg>
+            </span>
+          </div>
+          <div class="site-meta">
+            <span class="eyebrow" data-i18n="currentSite">Sitio actual</span>
+            <strong id="site-host" data-i18n="loading">Cargando…</strong>
+          </div>
+        </div>
+        <div class="site-actions">
+          <button class="protect-btn" id="protect-history" type="button" aria-pressed="false">
+            <svg class="icon"><use href="#i-shield" /></svg>
+            <span data-i18n="tabHistory">Historial</span>
+            <svg class="icon protect-check"><use href="#i-check" /></svg>
+          </button>
+          <button class="protect-btn" id="protect-cookies" type="button" aria-pressed="false">
+            <svg class="icon"><use href="#i-cookie" /></svg>
+            <span data-i18n="tabCookies">Cookies</span>
+            <svg class="icon protect-check"><use href="#i-check" /></svg>
+          </button>
+        </div>
+        <p class="hint" id="site-hint" data-i18n="protectHint">Protege este sitio de la limpieza automática.</p>
+      </section>
+
+      <nav class="tabs" role="tablist" aria-label="Secciones" data-i18n-aria="sections">
+        <button class="tab is-active" id="tab-history" role="tab" aria-selected="true" aria-controls="panel-history" data-tab="history" data-i18n="tabHistory">Historial</button>
+        <button class="tab" id="tab-cookies" role="tab" aria-selected="false" aria-controls="panel-cookies" data-tab="cookies" data-i18n="tabCookies">Cookies</button>
+      </nav>
+
+      <main class="panels">
+        <section class="panel is-active" id="panel-history" data-panel="history" role="tabpanel" aria-labelledby="tab-history">
+          <div class="card">
+            <div class="row row-between">
+              <div class="row-text">
+                <h2 data-i18n="autoCleanup">Limpieza automática</h2>
+                <p data-i18n="historyAutoDesc">Borra el historial en segundo plano.</p>
+              </div>
+              <div class="head-actions">
+                <button class="quick-run" type="button" data-run="history" title="Borrar historial ahora" aria-label="Borrar historial ahora" data-i18n-aria="runHistoryTitle" data-i18n-title="runHistoryTitle">
+                  <svg class="icon"><use href="#i-trash" /></svg>
+                  <span class="run-label" data-i18n="now">Ahora</span>
+                </button>
+                <button class="switch" type="button" role="switch" aria-checked="false" data-switch="history" aria-label="Activar limpieza automática del historial" data-i18n-aria="toggleHistoryAria"></button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <div class="field-head">
+                <label for="history-interval" data-i18n="every">Cada</label>
+                <span class="unit" data-i18n="minutes">minutos</span>
+              </div>
+              <input id="history-interval" class="number-input" type="number" min="1" max="10080" step="1" inputmode="numeric" value="60" />
+              <div class="presets" data-presets="history">
+                <button type="button" data-minutes="15">15 min</button>
+                <button type="button" data-minutes="60">1 h</button>
+                <button type="button" data-minutes="360">6 h</button>
+                <button type="button" data-minutes="1440">24 h</button>
+              </div>
+            </div>
+            <p class="meta" data-meta="history">
+              <span data-last data-i18n="noRuns">Sin ejecuciones todavía</span>
+              <span data-next data-i18n="autoOff">Automático desactivado</span>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="whitelist">Lista blanca</h2>
+              <span class="count" data-count="history">0</span>
+            </div>
+            <p class="sub" data-i18n="historyWhitelistDesc">Estos dominios y sus subdominios se conservan.</p>
+            <ul class="chips" data-chips="history"></ul>
+            <form class="add-form" data-add="history">
+              <input type="text" placeholder="ejemplo.com" autocomplete="off" spellcheck="false" aria-label="Añadir dominio a la lista blanca del historial" data-i18n-placeholder="domainPlaceholder" data-i18n-aria="addHistoryDomainAria" />
+              <button type="submit" class="add-btn" aria-label="Añadir dominio" data-i18n-aria="addDomain">
+                <svg class="icon"><use href="#i-plus" /></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-cookies" data-panel="cookies" role="tabpanel" aria-labelledby="tab-cookies">
+          <div class="card">
+            <div class="row row-between">
+              <div class="row-text">
+                <h2 data-i18n="autoCleanup">Limpieza automática</h2>
+                <p data-i18n="cookiesAutoDesc">Borra las cookies en segundo plano.</p>
+              </div>
+              <div class="head-actions">
+                <button class="quick-run" type="button" data-run="cookies" title="Borrar cookies ahora" aria-label="Borrar cookies ahora" data-i18n-aria="runCookiesTitle" data-i18n-title="runCookiesTitle">
+                  <svg class="icon"><use href="#i-trash" /></svg>
+                  <span class="run-label" data-i18n="now">Ahora</span>
+                </button>
+                <button class="switch" type="button" role="switch" aria-checked="false" data-switch="cookies" aria-label="Activar limpieza automática de cookies" data-i18n-aria="toggleCookiesAria"></button>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <div class="field-head">
+                <label for="cookies-interval" data-i18n="every">Cada</label>
+                <span class="unit" data-i18n="minutes">minutos</span>
+              </div>
+              <input id="cookies-interval" class="number-input" type="number" min="1" max="10080" step="1" inputmode="numeric" value="60" />
+              <div class="presets" data-presets="cookies">
+                <button type="button" data-minutes="15">15 min</button>
+                <button type="button" data-minutes="60">1 h</button>
+                <button type="button" data-minutes="360">6 h</button>
+                <button type="button" data-minutes="1440">24 h</button>
+              </div>
+            </div>
+            <div class="option-row">
+              <div class="option-text">
+                <strong data-i18n="siteDataOption">Borrar también otros datos</strong>
+                <span data-i18n="siteDataDesc">Almacenamiento, caché y service workers. Se respeta la lista blanca.</span>
+              </div>
+              <button class="switch switch-sm" id="site-data-switch" type="button" role="switch" aria-checked="false" aria-label="Borrar también el almacenamiento y la caché de los sitios no protegidos" data-i18n-aria="siteDataAria"></button>
+            </div>
+            <p class="meta" data-meta="cookies">
+              <span data-last data-i18n="noRuns">Sin ejecuciones todavía</span>
+              <span data-next data-i18n="autoOff">Automático desactivado</span>
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="whitelist">Lista blanca</h2>
+              <span class="count" data-count="cookies">0</span>
+            </div>
+            <p class="sub" data-i18n="cookiesWhitelistDesc">Las cookies de estos dominios se conservan.</p>
+            <ul class="chips" data-chips="cookies"></ul>
+            <form class="add-form" data-add="cookies">
+              <input type="text" placeholder="ejemplo.com" autocomplete="off" spellcheck="false" aria-label="Añadir dominio a la lista blanca de cookies" data-i18n-placeholder="domainPlaceholder" data-i18n-aria="addCookiesDomainAria" />
+              <button type="submit" class="add-btn" aria-label="Añadir dominio" data-i18n-aria="addDomain">
+                <svg class="icon"><use href="#i-plus" /></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footerPrivacy">Todo se guarda en tu navegador.</span>
+        <span class="version">v1.0.0</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

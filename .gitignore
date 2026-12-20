@@ -1,0 +1,11 @@
+# Artefactos de build y pruebas
+*.zip
+*.crx
+*.pem
+preview-*.png
+_preview-*.html
+
+# Entorno
+node_modules/
+Thumbs.db
+.DS_Store
