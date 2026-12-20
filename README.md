@@ -144,4 +144,6 @@ Load the ZIP from the [latest release](https://github.com/Rob1ts/cookie-history-
 
 ## Licencia
 
-Sin licencia todavía. Si quieres que otros puedan reutilizar el código, añade una (por ejemplo, MIT) antes de distribuirlo.
+Este proyecto se distribuye bajo la **GNU General Public License v3.0** (GPL-3.0). Consulta el archivo [LICENSE](LICENSE) para el texto completo. Puedes reutilizar, modificar y redistribuir el código siempre que las obras derivadas se distribuyan bajo la misma licencia.
+
+This project is licensed under the **GNU General Public License v3.0** (GPL-3.0). See [LICENSE](LICENSE) for the full text.

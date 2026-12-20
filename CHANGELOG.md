@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- El proyecto pasa a distribuirse bajo la licencia GPL-3.0.
+
 ## [1.0.0] - 2026-12-20
 
 Primera versión pública de **Cookie&History Destroyer**.
