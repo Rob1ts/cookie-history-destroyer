@@ -5,145 +5,138 @@
 </p>
 
 <p align="center">
-  <strong>Limpia historial, cookies y datos del sitio… sin perder lo que te importa.</strong><br />
-  Extensión para navegadores Blink con listas blancas por dominio, intervalos personalizables e interfaz en español e inglés.
+  <strong>Wipes history, cookies and site data… without losing what matters to you.</strong><br />
+  Extension for Blink browsers with per-domain allowlists, custom intervals and a Spanish/English UI.
+</p>
+
+<p align="center">
+  <a href="README.es.md">🇪🇸 Español</a> · <strong>🇬🇧 English</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/Rob1ts/cookie-history-destroyer/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Rob1ts/cookie-history-destroyer?style=flat-square&color=8b5cff" /></a>
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-8b5cff?style=flat-square" />
   <img alt="Chromium Blink" src="https://img.shields.io/badge/Chromium-Blink-2fe3ae?style=flat-square" />
-  <img alt="Interfaz en español e inglés" src="https://img.shields.io/badge/UI-Espa%C3%B1ol%20%7C%20English-6d3df5?style=flat-square" />
-  <img alt="Datos 100% locales" src="https://img.shields.io/badge/Datos-100%25%20locales-16a34a?style=flat-square" />
+  <img alt="Spanish and English UI" src="https://img.shields.io/badge/UI-Espa%C3%B1ol%20%7C%20English-6d3df5?style=flat-square" />
+  <img alt="100% local data" src="https://img.shields.io/badge/Data-100%25%20local-16a34a?style=flat-square" />
 </p>
 
 <p align="center">
-  <img src="docs/popup-history.png" width="330" alt="Pestaña Historial del popup" />
-  <img src="docs/popup-cookies.png" width="330" alt="Pestaña Cookies del popup" />
+  <img src="docs/popup-history.png" width="330" alt="Popup History tab" />
+  <img src="docs/popup-cookies.png" width="330" alt="Popup Cookies tab" />
 </p>
 
 <p align="center">
-  <sub>Interfaz del popup: historial, cookies y datos del sitio, con lista blanca por dominio.</sub>
+  <sub>Popup UI: history, cookies and site data, with a per-domain allowlist.</sub>
 </p>
 
-## Qué hace
+## What it does
 
-Cookie&History Destroyer borra el historial, las cookies y —si lo activas— el resto de datos del sitio cada cierto tiempo, **respetando los dominios que protejas**.
+Cookie&History Destroyer periodically deletes your browsing history, cookies and — if you enable it — the rest of a site's data, **while respecting the domains you protect**.
 
-- **Historial y cookies por separado**, con intervalos independientes de 1 minuto a 7 días.
-- **Lista blanca por dominio**: una regla protege `ejemplo.com` y todos sus subdominios.
-- **Protección del sitio actual** desde el popup, en un clic y con estado visible.
-- **Listas personalizadas** editables con chips.
-- **Borrado opcional de otros datos**: almacenamiento local, IndexedDB, caché, CacheStorage, filesystems y service workers.
-- **Bilingüe** español/inglés y tema oscuro/claro, con el idioma y el tema recordados.
-- **Todo local**: ajustes y estadísticas en `chrome.storage.local`, sin servidores ni telemetría.
+- **History and cookies kept separate**, each with its own interval from 1 minute to 7 days.
+- **Per-domain allowlist**: one rule protects `example.com` and all of its subdomains.
+- **Protect the current site** from the popup, in one click and with visible state.
+- **Custom lists** editable as chips.
+- **Optional deletion of other data**: local storage, IndexedDB, cache, CacheStorage, filesystems and service workers.
+- **Bilingual** Spanish/English and dark/light theme, with your language and theme remembered.
+- **All local**: settings and stats live in `chrome.storage.local`, with no servers and no telemetry.
 
-## Instalación
+## Installation
 
-### Desde el release
+### From the release
 
-1. Descarga `cookie-history-destroyer-1.0.0.zip` desde [Releases](https://github.com/Rob1ts/cookie-history-destroyer/releases) y descomprímelo.
-2. Abre `brave://extensions`, `chrome://extensions`, `helium://extensions` o el equivalente de tu navegador.
-3. Activa el **modo de desarrollador**.
-4. Pulsa **Cargar descomprimida** y selecciona la carpeta descomprimida.
+1. Download `cookie-history-destroyer-1.0.0.zip` from [Releases](https://github.com/Rob1ts/cookie-history-destroyer/releases) and unzip it.
+2. Open `brave://extensions`, `chrome://extensions`, `helium://extensions` or your browser's equivalent.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and select the unzipped folder.
 
-> Es una extensión sin build: el ZIP del release contiene exactamente los archivos que el navegador necesita.
+> It's a build-free extension: the release ZIP contains exactly the files the browser needs.
 
-### Desde el código
+### From source
 
 ```bash
 git clone https://github.com/Rob1ts/cookie-history-destroyer.git
 ```
 
-Carga la carpeta del repositorio como extensión descomprimida. No hay dependencias ni paso de compilación.
+Load the repository folder as an unpacked extension. There are no dependencies and no build step.
 
-## Cómo se usa
+## Usage
 
-1. Entra en una web que quieras conservar y abre el popup.
-2. Pulsa **Historial** o **Cookies** en «Sitio actual» para protegerla. Repite para quitar la protección.
-3. Activa **Limpieza automática** en cada pestaña y elige el intervalo, o usa **Ahora** (pide confirmación) para limpiar al momento.
-4. Si quieres borrar también almacenamiento y caché, activa **Borrar también otros datos** en la pestaña Cookies.
+1. Go to a site you want to keep and open the popup.
+2. Click **History** or **Cookies** under "Current site" to protect it. Click again to remove the protection.
+3. Turn on **Automatic cleanup** on each tab and pick the interval, or use **Now** (asks for confirmation) to clean right away.
+4. If you also want to delete storage and cache, enable **Also delete other data** on the Cookies tab.
 
-La limpieza automática viene **desactivada** por defecto.
+Automatic cleanup is **off** by default.
 
-## Cómo funciona
+## How it works
 
-| Pieza | API |
+| Piece | API |
 | --- | --- |
-| Historial | `chrome.history` — recorre todo el historial por páginas y borra las URLs fuera de la lista blanca. |
-| Cookies | `chrome.cookies` — cookies normales y **particionadas (CHIPS)** vía `partitionKey`. |
-| Otros datos | `chrome.browsingData` con `excludeOrigins` para excluir los dominios protegidos. |
-| Programación | `chrome.alarms` desde el service worker de Manifest V3. |
-| Ajustes | `chrome.storage.local`. |
+| History | `chrome.history` — walks the entire history page by page and deletes URLs outside the allowlist. |
+| Cookies | `chrome.cookies` — regular and **partitioned (CHIPS)** cookies via `partitionKey`. |
+| Other data | `chrome.browsingData` with `excludeOrigins` to skip protected domains. |
+| Scheduling | `chrome.alarms` from the Manifest V3 service worker. |
+| Settings | `chrome.storage.local`. |
 
-Cada ejecución repasa *todo* el historial y *todas* las cookies, no solo lo nuevo desde la última vez.
+Every run goes through *all* history and *all* cookies, not just what's new since last time.
 
-### Lista blanca
+### Allowlist
 
-- **Historial**: se conservan las URLs cuyo hostname coincide con la regla o es un subdominio.
-- **Cookies**: se compara en ambos sentidos, así que proteger `mail.ejemplo.com` también conserva la cookie de dominio padre `.ejemplo.com` que usa ese sitio.
-- **Almacenamiento**: la exclusión es por origen exacto (`https://dominio`). Si proteges un subdominio concreto, añade su regla o mantenlo abierto durante la limpieza: los orígenes de pestañas abiertas que coinciden con la lista blanca también se excluyen.
+- **History**: URLs whose hostname matches a rule or is a subdomain of it are kept.
+- **Cookies**: matching is done in both directions, so protecting `mail.example.com` also keeps the parent-domain `.example.com` cookie that site relies on.
+- **Storage**: exclusion is by exact origin (`https://domain`). If you protect a specific subdomain, add its rule or keep it open during cleanup: origins of open tabs that match the allowlist are excluded too.
 
-## Permisos y privacidad
+## Permissions and privacy
 
-| Permiso | Para qué |
+| Permission | Why |
 | --- | --- |
-| `history` | Leer y borrar el historial. |
-| `cookies` + `<all_urls>` | Leer y borrar cookies de cualquier sitio. |
-| `browsingData` | Borrar almacenamiento, caché y service workers cuando se activa la opción. |
-| `storage` | Guardar ajustes, listas y estadísticas localmente. |
-| `alarms` | Programar las limpiezas periódicas. |
-| `tabs` | Saber qué sitio está abierto para el botón de lista blanca. |
+| `history` | Read and delete history. |
+| `cookies` + `<all_urls>` | Read and delete cookies from any site. |
+| `browsingData` | Delete storage, cache and service workers when the option is on. |
+| `storage` | Store settings, lists and stats locally. |
+| `alarms` | Schedule the periodic cleanups. |
+| `tabs` | Know which site is open for the allowlist button. |
 
-No hay conexiones de red: la extensión funciona por completo en local. Puedes revisar [background.js](background.js) y [popup/popup.js](popup/popup.js).
+There are no network connections: the extension runs entirely on your machine. You can review [background.js](background.js) and [popup/popup.js](popup/popup.js).
 
-## Avisos
+## Caveats
 
-- Activar la limpieza de cookies **cerrará la sesión** en los sitios no protegidos. Con «Borrar también otros datos» también se pierden datos guardados por las webs.
-- Borrar es **irreversible**.
-- Las pestañas abiertas pueden recrear cookies justo después de borrarlas.
-- `chrome://settings/content/all` (`helium://settings/content/all`) agrupa cookies **y otros datos** del sitio: que una web siga apareciendo no significa que conserve cookies.
-- Chrome decide el momento exacto de las alarmas: si el navegador estaba cerrado, la limpieza puede retrasarse.
-- Solo afecta al perfil donde está instalada; en incógnito hay que habilitarla explícitamente.
-- Borra cookies y datos de sitio, no contraseñas guardadas, marcadores ni descargas.
+- Enabling cookie cleanup **will sign you out** of sites that aren't protected. With "Also delete other data" you also lose data saved by websites.
+- Deletion is **irreversible**.
+- Open tabs can recreate cookies right after they're deleted.
+- `chrome://settings/content/all` (`helium://settings/content/all`) groups a site's cookies **and other data**: a site still showing up there doesn't mean it kept its cookies.
+- Chrome decides the exact timing of alarms: if the browser was closed, cleanup may be delayed.
+- It only affects the profile where it's installed; in incognito you have to enable it explicitly.
+- It deletes cookies and site data, not saved passwords, bookmarks or downloads.
 
-## Desarrollo
+## Development
 
-Sin build ni dependencias: HTML, CSS y JavaScript moderno sobre las APIs de extensiones.
+No build and no dependencies: HTML, CSS and modern JavaScript on top of the extension APIs.
 
 ```
 cookie-history-destroyer/
 ├── manifest.json          Manifest V3
-├── background.js          Service worker: alarmas, limpieza y mensajes
+├── background.js          Service worker: alarms, cleanup and messaging
 ├── shared/
-│   ├── matching.js        Normalización y comparación de dominios
-│   ├── i18n.js            Traducciones español/inglés
-│   └── storage.js         Ajustes por defecto y acceso a chrome.storage
+│   ├── matching.js        Domain normalization and comparison
+│   ├── i18n.js            Spanish/English translations
+│   └── storage.js         Default settings and chrome.storage access
 ├── popup/
 │   ├── popup.html
 │   ├── popup.css
 │   └── popup.js
-├── icons/                 Iconos PNG
-├── docs/                  Banner y capturas
+├── icons/                 PNG icons
+├── docs/                  Banner and screenshots
 └── tools/
-    └── make-icons.ps1     Regenera los iconos con System.Drawing
+    └── make-icons.ps1     Regenerates the icons with System.Drawing
 ```
 
-- Regenerar iconos: `pwsh -File tools/make-icons.ps1`.
-- Tras cambiar código: recarga la extensión desde la página de extensiones del navegador.
-- Probado en **Helium** (Chromium) y pensado para Chrome, Edge, Brave, Opera, Vivaldi y Arc.
+- Regenerate icons: `pwsh -File tools/make-icons.ps1`.
+- After changing code: reload the extension from your browser's extensions page.
+- Tested on **Helium** (Chromium) and built for Chrome, Edge, Brave, Opera, Vivaldi and Arc.
 
-<details>
-<summary><strong>🇬🇧 English summary</strong></summary>
+## License
 
-**Cookie&History Destroyer** is a Manifest V3 extension for Chromium-based browsers. It periodically deletes browsing history, cookies (including partitioned CHIPS cookies) and, optionally, other site data while keeping whitelisted domains intact. It has independent intervals, one-click per-site protection, editable whitelists, and a bilingual Spanish/English UI with dark and light themes. Everything stays in your browser.
-
-Load the ZIP from the [latest release](https://github.com/Rob1ts/cookie-history-destroyer/releases) via `chrome://extensions` → Developer mode → Load unpacked.
-
-</details>
-
-## Licencia
-
-Este proyecto se distribuye bajo la **GNU General Public License v3.0** (GPL-3.0). Consulta el archivo [LICENSE](LICENSE) para el texto completo. Puedes reutilizar, modificar y redistribuir el código siempre que las obras derivadas se distribuyan bajo la misma licencia.
-
-This project is licensed under the **GNU General Public License v3.0** (GPL-3.0). See [LICENSE](LICENSE) for the full text.
+This project is distributed under the **GNU General Public License v3.0** (GPL-3.0). See the [LICENSE](LICENSE) file for the full text. You can reuse, modify and redistribute the code as long as derivative works are distributed under the same license.
